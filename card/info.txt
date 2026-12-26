@@ -1,0 +1,4 @@
+# The launcher's text for this app (key and value lines)
+title MetalEngine
+kind system
+text A NEC PC Engine / TurboGrafx-16 emulator.

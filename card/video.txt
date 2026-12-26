@@ -1,0 +1,10 @@
+# The PC Engine's default video modes (a frame a refresh at 60 Hz, as the console's 59.83 Hz):
+# tools/rpi install puts this in APPS/<slot>/ when the card has none; components/rmvideo rewrites it
+# when a mode is chosen in the menu's VIDEO row; components/rmapps copies it into app.txt
+# hdmi 1280x720 at 60 Hz
+hdmi_group=1
+hdmi_mode=4
+# composite ntsc progressive
+sdtv_mode=16
+sdtv_aspect=1
+disable_overscan=1

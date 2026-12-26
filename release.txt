@@ -1,0 +1,37 @@
+# The release's zips, one per Raspberry Pi model (tools/github-export wrote this; release.py reads it):
+# file <place in the zip> <source> <SHA-256>; firmware/ comes from github.com/raspberrypi/firmware's
+# boot/ at the revision below; out/ from ./build.sh, the same bytes as the build this was exported from
+# keep <file>: a file of the folder an update leaves as the user set it (the catalog's keep)
+# version: the catalog's; build: its ID, as ABOUT shows it; tag: the release's, which the workflow checks
+# channel: the catalog's (the third number even, stable; odd, test)
+id pce
+version 0.5.0.2-beta
+build cbab8f66
+tag v0.5.0.2-beta
+channel stable
+licence GPL-3.0-or-later
+source https://github.com/RetroMetalProject/metalengine
+firmware 0641c5bf25d185d5bf25d8dcafd1da6dc8fdbf68
+
+zip pce-0.5.0.2-beta.zip pi3,pi4,pi5
+keep cmdline.txt
+keep video.txt
+file APPS/pce/COPYING card/COPYING 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+file APPS/pce/LICENCE.armstub card/LICENCE.armstub 71bdbe5f3d6b3048c8cc8f62b7e56fda67d6844a1175dd8b2ea3b0ac1225410f
+file APPS/pce/LICENCE.dtb card/LICENCE.dtb 512b59990cb503f7b066b06aff4e431cea6631ea4289791bd4b2cdfd83289dc2
+file APPS/pce/armstub8-rpi4.bin out/armstub8-rpi4.bin aa08182481bfd98788e66633795aef1b6b8af065c525395141f9e5c61716015e
+file APPS/pce/bcm2711-rpi-4-b.dtb firmware/bcm2711-rpi-4-b.dtb 78327a03eb80f4ce8869768541a116c17894f37e52475332892ac6eee1644437
+file APPS/pce/bcm2711-rpi-400.dtb firmware/bcm2711-rpi-400.dtb 7e0450715735c0165e9f65648ff712dd135cb0a4507be016f1ba049f1f751ed9
+file APPS/pce/bcm2711-rpi-cm4.dtb firmware/bcm2711-rpi-cm4.dtb c8b4a22717cf9f76fb454f08f1d6ec41030dfc2c57583a6f3a29bdb6c345bda5
+file APPS/pce/bcm2712-rpi-5-b.dtb firmware/bcm2712-rpi-5-b.dtb 8cad559d0b557b256dfacaab4f2a879fba3a97b526473a1d2c07df28cb6f164a
+file APPS/pce/bcm2712-rpi-500.dtb firmware/bcm2712-rpi-500.dtb f24adc13e8004ef639f8276946afab0fe60435db88b639053d8e84ac0cbddc4a
+file APPS/pce/bcm2712-rpi-cm5-cm5io.dtb firmware/bcm2712-rpi-cm5-cm5io.dtb dd69d7e8bcff5afd1e818140567f5937bed0e441f43fe7714f2ea9f4134f7b41
+file APPS/pce/bcm2712-rpi-cm5l-cm5io.dtb firmware/bcm2712-rpi-cm5l-cm5io.dtb 51edf5a403aed9fd0a0e6b3647ec23128b02cc96127ecd4d5362c4429e1d0bac
+file APPS/pce/bcm2712d0-rpi-5-b.dtb firmware/bcm2712d0-rpi-5-b.dtb 9003c3b6243a0fa0b19b30ac6cae7e9f5fe8dc93d9342064a2623f4916040abd
+file APPS/pce/cmdline.txt card/cmdline.txt 13c40e08161701983046741296b543de712eece30124d76fcac21650f648d2c3
+file APPS/pce/info.txt card/info.txt 9caf6b08e2b77d8eb50dc958ec07110e4cb2a4ea26f1eae82c425b7d8d36fed9
+file APPS/pce/kernel8-rpi4.img out/kernel8-rpi4.img b1e15e2e51f89774e69d76beedf1e1cc1c95dbf31d57b1c576396dbec1c6aea7
+file APPS/pce/kernel8.img out/kernel8.img 9b470e4b445a000ea4c79980623a41dc392bdc56a72cef94fdddcf428c01060a
+file APPS/pce/kernel_2712.img out/kernel_2712.img c2d3196f1f9622daf138c7833369961e1d4fc13bfb54b58c2597fd05cda33e19
+file APPS/pce/overlays/bcm2712d0.dtbo firmware/overlays/bcm2712d0.dtbo b73210c9256ff4b4963365f9acc49c0f7449f17eeddf21355e23dd011da899ec
+file APPS/pce/video.txt card/video.txt da34e7d09517c9a696bb5082e6ff7c30f79fe6a234d7e7a12ba8320b4b0c1aa8
