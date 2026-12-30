@@ -26,8 +26,8 @@
  * (EMU_PAD_B), RUN Start; RaspMetal: BUTTONS NORMAL by default, so II is the pad's south and
  * west, I its east and north (the PC Engine pad's II left, I right, as the ESP32-P4 version).
  *
- * The picture (RaspMetal): pixel_shape, so the PICTURE row is TV (the
- * console's shape, the default), WHOLE and 4:3.
+ * The picture (RaspMetal): pixel_shape, the console's shape: ASPECT
+ * RATIO's TV (the default) on HDMI and composite's NATIVE.
  *
  * The sound (RaspMetal): the PSG in stereo (its channels' balance) at 22,050 Hz, the rate its sampled
  * (DDA) channels are made for (each sample written 3 times), stretched by the platform to the frame.
@@ -320,6 +320,6 @@ const emu_machine_t PCE_MACHINE = {
     .screen_width = screen_width,
     .keyboard_free = true,              // the platform's
     .default_width = 3,                 // (composite only, the ESP32 version's)
-    .pixel_shape = pixel_shape,         // RaspMetal: TV, WHOLE, 4:3
+    .pixel_shape = pixel_shape,         // RaspMetal: ASPECT RATIO's TV
     .buttons_normal = true,             // RaspMetal: II south and west, I east and north
 };

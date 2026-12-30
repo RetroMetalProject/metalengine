@@ -24,6 +24,6 @@ const emu_outer_t pce_outer = {
 	1, {{"GAMES", s_Exts, "PCE", "No games here."}},
 	{"A NEC PC Engine emulator for the Raspberry Pi",
 	 "Built on Circle (Rene Stange) and circle-stdlib (Stephan M\xFChlstrasser); retro-go's PCE-GO.",
-	 "The games are yours: put them anywhere on the card. PC Engine is NEC's; not affiliated with NEC.", 0},
+	 "Put your games in the PCE/ folder. PC Engine is NEC's; not affiliated with NEC.", 0},
 	3, s_Controls,
 	"MetalEngine", METALENGINE_VERSION, "https://github.com/RetroMetalProject/metalengine"};
