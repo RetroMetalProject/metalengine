@@ -1,6 +1,6 @@
 # Licences
 
-MetalEngine 0.5.0.3 beta, build 2816c269. Everything here not listed below is MetalEngine's own: **GPL-3.0-or-later**,
+MetalEngine 0.5.0.4 beta, build 3c67d027. Everything here not listed below is MetalEngine's own: **GPL-3.0-or-later**,
 Copyright (c) 2026 David Crespo Tascón (`COPYING`).
 
 | Path | Licence | Notes |

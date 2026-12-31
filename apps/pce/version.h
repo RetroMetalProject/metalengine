@@ -8,6 +8,6 @@
 #ifndef RM_PCE_VERSION_H
 #define RM_PCE_VERSION_H
 
-#define METALENGINE_VERSION	"0.5.0.3 beta"
+#define METALENGINE_VERSION	"0.5.0.4 beta"
 
 #endif

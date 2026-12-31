@@ -641,6 +641,7 @@ private:
 			SetAudioOut,			// AUDIO OUTPUT
 			SetCrop,			// VIDEO CROP
 			SetAspect,			// ASPECT RATIO
+			SetCRTH, SetCRTV,		// CRT H OFFSET, CRT V OFFSET
 			SetMachine2, SetMachine3, SetMachine4,	// the machine's rows after the first
 			SetCount };	// RaspMetal: the machine's own rows too: the devices are INPUT's
 	TEmuUISetting		m_Settings[SetCount];
@@ -1027,6 +1028,7 @@ boolean CEmuKernel::Initialize (void)
 		m_Surface[i] = RMSafeArea (m_Full[i], m_nMarginX, m_nMarginY);
 	}
 	CRMVideo::ApplyAtBoot ();			// NTSC 4.43, PAL60
+	CRMVideo::CentreAtBoot ();			// the TV's centre (the card's cvbs_x, cvbs_y)
 	ResetChoices ();				// VIDEO's and OUTPUT's rows: this boot's (the standard shown, after ApplyAtBoot)
 
 	// the machine's framebuffer: 240 rows, plus its guard
@@ -2575,6 +2577,13 @@ void CEmuKernel::BuildSettings (void)
 	// status line while it differs
 	Add (SetVideo, "VIDEO MODE", VideoValue (), VideoChosen () ? "now " + VideoNow () : std::string (), true, false, false,
 	     VideoAsk ());
+	for (int i = 0; i < 2 && CRMVideo::HasCRTOffset (); i++)	// composite's picture moved at once, for every app
+	{
+		const int n = CRMVideo::GetCRTOffset (i == 1);
+		const char *pWhere = i == 1 ? (n < 0 ? " up" : " down") : n < 0 ? " left" : " right";
+		Add (i == 1 ? SetCRTV : SetCRTH, i == 1 ? "CRT V OFFSET" : "CRT H OFFSET", (n > 0 ? "+" : "") + std::to_string (n),
+		     n != 0 ? std::to_string (n < 0 ? -n : n) + pWhere : std::string (), true, false, false);
+	}
 	if (m_bTV)		// the TV's frame's picture, on composite or HDMI 480p, 576p; only where NATIVE and SHARP differ
 	{			// (not MetalNext's 320 pixels, 640 samples either way)
 		if (PixelsDiffer ()) Add (SetPicture, "PIXELS", m_bSharp ? "SHARP" : "NATIVE", "scanline scaling", true, false, false);
@@ -2654,6 +2663,10 @@ void CEmuKernel::ChangeSetting (int nRow, int nDelta)
 	case SetVideo:				// chosen in the row, Enter switches
 		if (nDelta != 0) StepVideo (nDelta);
 		else DoVideo ();
+		return;
+	case SetCRTH:				// saved by rmvideo, the card's
+	case SetCRTV:
+		if (nDelta != 0) CRMVideo::StepCRTOffset (nKind == SetCRTV, nDelta < 0 ? -1 : 1);
 		return;
 	case SetPicture:
 		if (m_bTV) m_bSharp = !m_bSharp;
