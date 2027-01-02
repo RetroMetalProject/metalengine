@@ -70,8 +70,8 @@
 #define XBUF_WIDTH 	(352 + 16)
 #define	XBUF_HEIGHT	(242)
 
-int LoadState(const char *name);
-int SaveState(const char *name);
+int LoadState(size_t size);
+int SaveState(void);
 void ResetPCE(bool);
 void RunPCE(void);
 void ShutdownPCE();

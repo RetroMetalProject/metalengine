@@ -13,7 +13,7 @@ PCEGO	= third_party/pce-go
 PCEOBJS	= $(PCEGO)/gfx.o $(PCEGO)/h6280.o $(PCEGO)/pce.o $(PCEGO)/pce-go.o $(PCEGO)/psg.o
 
 OBJS	= main.o machine/pce.o $(PCEOBJS) \
-	  emu_kernel.o rmfan.o emu_screens.o rmui.o rmlink.o rmsettings.o rmclock.o rmnet.o udpconnection.o rmnetui.o rmnetui_pi.o rmfileserver.o qrcodegen.o rmfiles.o rmapps.o rminput.o rmpadmap.o rmvideo.o \
+	  emu_kernel.o rmfan.o rmsplash.o rmsplashdraw.o emu_screens.o emu_states.o rmui.o rmlink.o rmsettings.o rmclock.o rmnet.o udpconnection.o rmnetui.o rmnetui_pi.o rmfileserver.o qrcodegen.o rmfiles.o rmapps.o rminput.o rmpadmap.o rmvideo.o \
 	  rmsound.o usbdevicefactory.o usbgamepadxboxone.o \
 	  emu_outer.o rminputui.o rminputui_pi.o emu_card.o emu_files.o rmlook.o rmlookvideo.o rmbrowse.o rmimage.o rmimagedevice.o fm.o fmscreen.o fmkeys.o fmhost.o machine/pce_outer.o
 

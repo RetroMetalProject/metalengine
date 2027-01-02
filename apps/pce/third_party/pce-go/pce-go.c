@@ -33,6 +33,9 @@ typedef const struct
 	void *ptr;
 } save_var_t;
 
+extern _Bool emu_state_out(const void *data, size_t n);	/* RaspMetal: emu_platform's */
+extern _Bool emu_state_in(void *data, size_t n);
+
 static const char SAVESTATE_HEADER[8] = "PCE_V010";
 static save_var_t SaveStateVars[] =
 {
@@ -337,27 +340,28 @@ RunPCE(void)
  * Load saved state
  */
 int
-LoadState(const char *name)
+LoadState(size_t size)		/* RaspMetal: from the platform's file, size bytes, not one of its own */
 {
-	MESSAGE_INFO("Loading state from %s...\n", name);
-
-	char buffer[32];
+	char buffer[8];
 	block_hdr_t block;
 	int ret = -1;
 
-	FILE *fp = fopen(name, "rb");
-	if (fp == NULL)
-		return -1;
-
-	if (!fread(&buffer, 8, 1, fp) || memcmp(&buffer, SAVESTATE_HEADER, 8) != 0)
+	if (size < 8 || !emu_state_in(buffer, 8) || memcmp(buffer, SAVESTATE_HEADER, 8) != 0)
 	{
 		MESSAGE_ERROR("Loading state failed: Header mismatch\n");
-		goto _cleanup;
+		return -1;
 	}
+	size -= 8;
 
-	while (fread(&block, sizeof(block), 1, fp))
+	while (size >= sizeof(block))
 	{
-		size_t block_end = ftell(fp) + block.len;
+		if (!emu_state_in(&block, sizeof(block)))
+			return -1;
+		size -= sizeof(block);
+		if (block.len > size)
+			return -1;
+		size_t rest = block.len;
+		size -= rest;
 
 		for (save_var_t *var = SaveStateVars; var->ptr; var++)
 		{
@@ -365,11 +369,12 @@ LoadState(const char *name)
 			{
 				void *ptr = var->desc.type == 5 ? *((void**)var->ptr) : var->ptr;
 				size_t len = MIN((size_t)var->desc.len, (size_t)block.len);
-				if (!fread(ptr, len, 1, fp))
+				if (!emu_state_in(ptr, len))
 				{
 					MESSAGE_ERROR("fread error reading block data\n");
-					goto _cleanup;
+					return -1;
 				}
+				rest -= len;
 				if (len < var->desc.len)
 				{
 					memset(ptr + len, 0, var->desc.len - len);
@@ -378,7 +383,13 @@ LoadState(const char *name)
 				break;
 			}
 		}
-		fseek(fp, block_end, SEEK_SET);
+		for (uint8_t skip[64]; rest > 0; )
+		{
+			const size_t n = MIN(rest, sizeof(skip));
+			if (!emu_state_in(skip, n))
+				return -1;
+			rest -= n;
+		}
 	}
 
 	for (int i = 0; i < 8; i++)
@@ -388,9 +399,6 @@ LoadState(const char *name)
 	PCE.VDC.mode_chg = 1;
 	ret = 0;
 
-_cleanup:
-	fclose(fp);
-
 	return ret;
 }
 
@@ -399,41 +407,23 @@ _cleanup:
  * Save current state
  */
 int
-SaveState(const char *name)
+SaveState(void)			/* RaspMetal: into the platform's file */
 {
-	MESSAGE_INFO("Saving state to %s...\n", name);
-
-	int ret = -1;
-
-	FILE *fp = fopen(name, "wb");
-	if (fp == NULL)
+	if (!emu_state_out(SAVESTATE_HEADER, sizeof(SAVESTATE_HEADER)))
 		return -1;
-
-	fwrite(SAVESTATE_HEADER, sizeof(SAVESTATE_HEADER), 1, fp);
 
 	for (save_var_t *var = SaveStateVars; var->ptr; var++)
 	{
 		void *ptr = var->desc.type == 5 ? *((void**)var->ptr) : var->ptr;
-		size_t len = var->desc.len;
-		if (!fwrite(&var->desc, sizeof(var->desc), 1, fp))
+		if (!emu_state_out(&var->desc, sizeof(var->desc)) || !emu_state_out(ptr, var->desc.len))
 		{
-			MESSAGE_ERROR("fwrite error desc\n");
-			goto _cleanup;
-		}
-		if (!fwrite(ptr, len, 1, fp))
-		{
-			MESSAGE_ERROR("fwrite error value\n");
-			goto _cleanup;
+			MESSAGE_ERROR("fwrite error\n");
+			return -1;
 		}
 		MESSAGE_INFO("Saved %s\n", var->desc.key);
 	}
 
-	ret = 0;
-
-_cleanup:
-	fclose(fp);
-
-	return ret;
+	return 0;
 }
 
 

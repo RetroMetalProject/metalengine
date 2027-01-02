@@ -279,14 +279,14 @@ static uint8_t *battery(size_t *len)
     return NULL;
 }
 
-static int state_save(const char *path)
+static int state_write(void)
 {
-    return SaveState(path);
+    return SaveState();
 }
 
-static int state_load(const char *path)
+static int state_read(size_t n)
 {
-    return LoadState(path);
+    return LoadState(n);
 }
 
 const emu_machine_t PCE_MACHINE = {
@@ -314,8 +314,8 @@ const emu_machine_t PCE_MACHINE = {
     .samples_stereo = samples_stereo,   // RaspMetal
     .reset = reset,
     .battery = battery,
-    .state_save = state_save,
-    .state_load = state_load,
+    .state_write = state_write,
+    .state_read = state_read,
     .stat = stat,
     .screen_width = screen_width,
     .keyboard_free = true,              // the platform's

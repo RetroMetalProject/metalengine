@@ -26,4 +26,4 @@ const emu_outer_t pce_outer = {
 	 "Built on Circle (Rene Stange) and circle-stdlib (Stephan M\xFChlstrasser); retro-go's PCE-GO.",
 	 "Put your games in the PCE/ folder. PC Engine is NEC's; not affiliated with NEC.", 0},
 	3, s_Controls,
-	"MetalEngine", METALENGINE_VERSION, "https://github.com/RetroMetalProject/metalengine"};
+	"MetalEngine", METALENGINE_VERSION, "https://github.com/RetroMetalProject/metalengine", 0, 0, 0, "metalengine"};
